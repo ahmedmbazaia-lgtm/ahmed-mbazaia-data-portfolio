@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Summarize customer purchase behavior using recency, frequency and monetary value, then explore practical customer segments with filters and export.">
+  <title>Customer Segmentation Workbench | Ahmed Mbazaia</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Back to data portfolio"><span class="brand-mark">AM</span><span>Data Portfolio</span></a>
+      <a class="back-link" href="../index.html">← All projects</a>
+    </div>
+  </header>
+  <main class="page-wrap">
+    <div class="eyebrow">04 · Customer analytics</div>
+    <section class="hero" aria-labelledby="page-title">
+      <div><h1 id="page-title">Customer Segmentation Workbench</h1><p>Summarize customer purchase behavior using recency, frequency and monetary value, then explore practical customer segments with filters and export.</p></div>
+      <aside class="hero-note"><strong>Project focus</strong>Use an approachable RFM-style model to translate transaction history into customer groups that a business team can act on.</aside>
+    </section>
+    
+<section class="panel">
+  <div class="section-head"><h2>Segmentation controls</h2><p>Change the view without changing the source transactions</p></div>
+  <div class="toolbar">
+    <div class="field"><label for="segmentFilter">Customer segment</label><select id="segmentFilter"><option value="all">All segments</option><option>Champions</option><option>Loyal</option><option>Potential</option><option>At risk</option></select></div>
+    <div class="field"><label for="customerSearch">Search customer</label><input id="customerSearch" type="search" placeholder="Name or ID"></div>
+    <button id="exportCustomers" type="button">Export customer summary</button>
+  </div>
+  <p class="muted" class="muted compact-note">Reference date: 26 Dec 2026 · Recency = days since last purchase · Frequency = number of orders · Monetary = total spend (TND).</p>
+</section>
+<div class="metrics">
+  <article class="metric"><span>Customers analyzed</span><strong id="customerKpi">—</strong><small>Unique customers</small></article>
+  <article class="metric"><span>Average spend</span><strong id="spendKpi">—</strong><small>Per customer</small></article>
+  <article class="metric"><span>Active in 30 days</span><strong id="activeKpi">—</strong><small>Recent customers</small></article>
+  <article class="metric"><span>At-risk customers</span><strong id="riskKpi">—</strong><small>Needs attention</small></article>
+</div>
+<div class="grid-2">
+  <section class="panel"><div class="section-head"><h2>Segment distribution</h2><span class="tag">Customers</span></div><div id="segmentBars" class="list-bars"></div></section>
+  <section class="panel"><h2>How segments are assigned</h2><p><strong>Champions:</strong> recent buyers with frequent orders and higher spend.</p><p><strong>Loyal:</strong> repeat customers with recent activity.</p><p><strong>Potential:</strong> customers with a relatively recent purchase.</p><p><strong>At risk:</strong> customers whose last purchase is older than the active window.</p><p class="muted" class="muted compact-note">These transparent thresholds are illustrative and can be adjusted for a real business.</p></section>
+</div>
+<section class="panel" class="panel top-gap">
+  <div class="section-head"><h2>Customer RFM summary</h2><p id="shownCustomers"></p></div>
+  <div class="table-wrap"><table><thead><tr><th>Customer</th><th>City</th><th>Last purchase</th><th>Recency (days)</th><th>Frequency</th><th>Monetary (TND)</th><th>Segment</th></tr></thead><tbody id="customerRows"></tbody></table></div>
+</section>
+
+  </main>
+  <footer class="site-footer">Built with HTML, CSS and vanilla JavaScript · Sample data is illustrative.</footer>
+</body>
+</html>

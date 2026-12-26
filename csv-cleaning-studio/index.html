@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Upload a CSV file or use the included sample, inspect data quality, remove duplicate or empty rows, and export a cleaned file. Everything runs locally in your browser.">
+  <title>CSV Cleaning Studio | Ahmed Mbazaia</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Back to data portfolio"><span class="brand-mark">AM</span><span>Data Portfolio</span></a>
+      <a class="back-link" href="../index.html">← All projects</a>
+    </div>
+  </header>
+  <main class="page-wrap">
+    <div class="eyebrow">01 · Data preparation</div>
+    <section class="hero" aria-labelledby="page-title">
+      <div><h1 id="page-title">CSV Cleaning Studio</h1><p>Upload a CSV file or use the included sample, inspect data quality, remove duplicate or empty rows, and export a cleaned file. Everything runs locally in your browser.</p></div>
+      <aside class="hero-note"><strong>Project focus</strong>A small, transparent cleaning workflow: inspect the input, apply repeatable cleaning steps, and export the result.</aside>
+    </section>
+    
+<section class="panel">
+  <div class="section-head"><h2>1. Import a dataset</h2><p>CSV files only · processed in this browser</p></div>
+  <div class="toolbar">
+    <div class="field"><label for="csvFile">Choose CSV file</label><input id="csvFile" type="file" accept=".csv,text/csv"></div>
+    <button id="loadSample" class="secondary" type="button">Load sample data</button>
+  </div>
+  <p id="importStatus" class="status" role="status" aria-live="polite">Load the sample dataset or select a CSV file to begin.</p>
+</section>
+<section aria-labelledby="quality-title">
+  <div class="section-head"><h2 id="quality-title">2. Data quality overview</h2><p>Metrics update after every cleaning action</p></div>
+  <div class="metrics">
+    <article class="metric"><span>Rows</span><strong id="rowCount">0</strong><small>Current records</small></article>
+    <article class="metric"><span>Columns</span><strong id="columnCount">0</strong><small>Fields detected</small></article>
+    <article class="metric"><span>Empty cells</span><strong id="emptyCount">0</strong><small>Missing values</small></article>
+    <article class="metric"><span>Duplicate rows</span><strong id="duplicateCount">0</strong><small>Exact duplicates</small></article>
+  </div>
+</section>
+<section class="panel">
+  <div class="section-head"><h2>3. Cleaning actions</h2><p>Choose the steps you want to apply</p></div>
+  <div class="toolbar">
+    <button id="trimValues" class="secondary" type="button" disabled>Trim extra spaces</button>
+    <button id="removeEmpty" class="secondary" type="button" disabled>Remove empty rows</button>
+    <button id="removeDuplicates" class="secondary" type="button" disabled>Remove duplicates</button>
+    <button id="downloadCsv" type="button" disabled>Download cleaned CSV</button>
+  </div>
+  <p id="cleanStatus" class="status" role="status" aria-live="polite">No cleaning steps applied yet.</p>
+</section>
+<section class="panel">
+  <div class="section-head"><h2>Data preview</h2><p id="previewCount">No data loaded</p></div>
+  <div class="table-wrap"><table><thead id="tableHead"><tr><th>Preview</th></tr></thead><tbody id="tableBody"><tr><td class="empty">Load a dataset to see its contents.</td></tr></tbody></table></div>
+</section>
+
+  </main>
+  <footer class="site-footer">Built with HTML, CSS and vanilla JavaScript · Sample data is illustrative.</footer>
+</body>
+</html>

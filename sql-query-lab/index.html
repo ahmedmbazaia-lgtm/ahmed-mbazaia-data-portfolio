@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice reading relational data with a lightweight in-browser SQL exercise runner. Try SELECT, WHERE, GROUP BY, ORDER BY and LIMIT against sample business tables.">
+  <title>SQL Query Lab | Ahmed Mbazaia</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Back to data portfolio"><span class="brand-mark">AM</span><span>Data Portfolio</span></a>
+      <a class="back-link" href="../index.html">← All projects</a>
+    </div>
+  </header>
+  <main class="page-wrap">
+    <div class="eyebrow">03 · SQL & databases</div>
+    <section class="hero" aria-labelledby="page-title">
+      <div><h1 id="page-title">SQL Query Lab</h1><p>Practice reading relational data with a lightweight in-browser SQL exercise runner. Try SELECT, WHERE, GROUP BY, ORDER BY and LIMIT against sample business tables.</p></div>
+      <aside class="hero-note"><strong>Project focus</strong>Explore how structured queries answer practical questions about customers, orders and products. The runner supports a documented learning subset of SQL.</aside>
+    </section>
+    
+<section class="grid-2">
+  <section class="panel">
+    <h2>Sample database</h2><p>Three related tables with synthetic business data.</p>
+    <div class="pill-row"><span class="pill active">customers · 6 rows</span><span class="pill">orders · 10 rows</span><span class="pill">products · 5 rows</span></div>
+    <h3 class="subsection-title">Available columns</h3>
+    <div class="table-wrap"><table><thead><tr><th>Table</th><th>Columns</th></tr></thead><tbody><tr><td>customers</td><td class="mono">customer_id, name, city, segment</td></tr><tr><td>orders</td><td class="mono">order_id, customer_id, product_id, amount, status, order_date</td></tr><tr><td>products</td><td class="mono">product_id, product_name, category, price</td></tr></tbody></table></div>
+  </section>
+  <section class="panel">
+    <h2>Try a query</h2><p>Select an example to load it into the editor.</p>
+    <div class="toolbar"><button type="button" class="secondary example" data-query="SELECT * FROM customers;">All customers</button><button type="button" class="secondary example" data-query="SELECT order_id, amount, status FROM orders WHERE amount > 100 ORDER BY amount DESC;">High-value orders</button><button type="button" class="secondary example" data-query="SELECT status, COUNT(*) AS total_orders FROM orders GROUP BY status ORDER BY total_orders DESC;">Orders by status</button><button type="button" class="secondary example" data-query="SELECT category, AVG(price) AS average_price FROM products GROUP BY category ORDER BY average_price DESC;">Average price by category</button></div>
+  </section>
+</section>
+<section class="panel" class="panel top-gap">
+  <div class="section-head"><h2>SQL editor</h2><span class="tag">Learning SQL subset</span></div>
+  <label class="field" for="sqlEditor"><span>Write your query</span><textarea id="sqlEditor" class="query-editor mono" rows="5" spellcheck="false">SELECT order_id, amount, status FROM orders WHERE amount > 100 ORDER BY amount DESC;</textarea></label>
+  <div class="toolbar"><button id="runQuery" type="button">Run query</button><button id="clearQuery" type="button" class="secondary">Clear</button></div>
+  <p id="queryStatus" class="status" role="status" aria-live="polite">Ready to execute a query.</p>
+</section>
+<section class="panel">
+  <div class="section-head"><h2>Query results</h2><p id="resultCount">No query executed</p></div>
+  <div class="table-wrap"><table><thead id="resultHead"><tr><th>Results</th></tr></thead><tbody id="resultBody"><tr><td class="empty">Run a query to see the result set.</td></tr></tbody></table></div>
+  <p class="muted" class="muted compact-note note-gap">Supported syntax: SELECT columns or aggregates, FROM, one simple WHERE condition, GROUP BY, ORDER BY and LIMIT. This is an educational JavaScript runner, not a full database engine.</p>
+</section>
+
+  </main>
+  <footer class="site-footer">Built with HTML, CSS and vanilla JavaScript · Sample data is illustrative.</footer>
+</body>
+</html>

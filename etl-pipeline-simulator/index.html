@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run a small browser-based extract, transform and load workflow on messy transaction events. Inspect each stage, review data quality results and export the final dataset.">
+  <title>ETL Pipeline Simulator | Ahmed Mbazaia</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Back to data portfolio"><span class="brand-mark">AM</span><span>Data Portfolio</span></a>
+      <a class="back-link" href="../index.html">← All projects</a>
+    </div>
+  </header>
+  <main class="page-wrap">
+    <div class="eyebrow">05 · Data engineering</div>
+    <section class="hero" aria-labelledby="page-title">
+      <div><h1 id="page-title">ETL Pipeline Simulator</h1><p>Run a small browser-based extract, transform and load workflow on messy transaction events. Inspect each stage, review data quality results and export the final dataset.</p></div>
+      <aside class="hero-note"><strong>Project focus</strong>A simplified pipeline inspired by cloud ETL concepts such as extract, transform and load. It demonstrates the workflow without connecting to AWS or any external service.</aside>
+    </section>
+    
+<section class="panel">
+  <div class="section-head"><h2>Pipeline controls</h2><span class="tag">Local simulation</span></div>
+  <p>Start with raw event records that contain inconsistent formatting, duplicate IDs and invalid amounts. Run the pipeline to normalize and validate them.</p>
+  <div class="toolbar"><button id="runPipeline" type="button">Run ETL pipeline</button><button id="resetPipeline" class="secondary" type="button">Reset</button><button id="downloadOutput" class="secondary" type="button" disabled>Download loaded data</button></div>
+  <p id="pipelineStatus" class="status" role="status" aria-live="polite">Pipeline is ready. No records have been processed.</p>
+</section>
+<div class="metrics">
+  <article class="metric"><span>Extracted</span><strong id="extractMetric">0</strong><small>Raw events</small></article>
+  <article class="metric"><span>Transformed</span><strong id="transformMetric">0</strong><small>Valid unique rows</small></article>
+  <article class="metric"><span>Loaded</span><strong id="loadMetric">0</strong><small>Output records</small></article>
+  <article class="metric"><span>Rejected</span><strong id="rejectMetric">0</strong><small>Invalid or duplicate</small></article>
+</div>
+<section class="grid-2">
+  <article class="panel"><h2>01 · Extract</h2><p>Read raw source events into the pipeline.</p><span class="tag" id="extractState">Waiting</span><p class="muted" id="extractDetail">Source: synthetic transaction events</p></article>
+  <article class="panel"><h2>02 · Transform</h2><p>Trim text, standardize regions, validate numeric amounts and remove duplicate IDs.</p><span class="tag" id="transformState">Waiting</span><p class="muted" id="transformDetail">No transformations executed.</p></article>
+  <article class="panel"><h2>03 · Load</h2><p>Prepare a clean output table for downstream analysis.</p><span class="tag" id="loadState">Waiting</span><p class="muted" id="loadDetail">No records loaded.</p></article>
+  <article class="panel"><h2>Pipeline log</h2><ol id="pipelineLog" class="muted"><li>Waiting for a run.</li></ol></article>
+</section>
+<section class="panel" class="panel top-gap">
+  <div class="section-head"><h2>Output preview</h2><p id="outputCount">No output created</p></div>
+  <div class="table-wrap"><table><thead><tr><th>Event ID</th><th>Date</th><th>Customer</th><th>Region</th><th>Amount (TND)</th></tr></thead><tbody id="outputRows"><tr><td colspan="5" class="empty">Run the pipeline to populate the output.</td></tr></tbody></table></div>
+</section>
+
+  </main>
+  <footer class="site-footer">Built with HTML, CSS and vanilla JavaScript · Sample data is illustrative.</footer>
+</body>
+</html>

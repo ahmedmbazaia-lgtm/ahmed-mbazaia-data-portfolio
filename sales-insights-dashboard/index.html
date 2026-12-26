@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a fictional retail dataset with interactive filters, revenue indicators, product-category comparisons, and recent order details.">
+  <title>Sales Insights Dashboard | Ahmed Mbazaia</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Back to data portfolio"><span class="brand-mark">AM</span><span>Data Portfolio</span></a>
+      <a class="back-link" href="../index.html">← All projects</a>
+    </div>
+  </header>
+  <main class="page-wrap">
+    <div class="eyebrow">02 · Business intelligence</div>
+    <section class="hero" aria-labelledby="page-title">
+      <div><h1 id="page-title">Sales Insights Dashboard</h1><p>Explore a fictional retail dataset with interactive filters, revenue indicators, product-category comparisons, and recent order details.</p></div>
+      <aside class="hero-note"><strong>Project focus</strong>Turn a small sales table into useful business questions: what sells, where revenue comes from, and how performance changes by month.</aside>
+    </section>
+    
+<section class="panel">
+  <div class="section-head"><h2>Explore sales performance</h2><p>Filters update all indicators and charts</p></div>
+  <div class="toolbar">
+    <div class="field"><label for="categoryFilter">Product category</label><select id="categoryFilter"><option value="all">All categories</option></select></div>
+    <div class="field"><label for="regionFilter">Region</label><select id="regionFilter"><option value="all">All regions</option></select></div>
+    <div class="field"><label for="monthFilter">Month</label><select id="monthFilter"><option value="all">All months</option></select></div>
+    <button id="resetFilters" class="secondary" type="button">Reset filters</button>
+  </div>
+  <p id="filterStatus" class="status" role="status" aria-live="polite">Showing all sample sales records.</p>
+</section>
+<section aria-label="Key performance indicators">
+  <div class="metrics">
+    <article class="metric"><span>Total revenue</span><strong id="revenueKpi">—</strong><small>Filtered sales</small></article>
+    <article class="metric"><span>Orders</span><strong id="ordersKpi">—</strong><small>Transactions</small></article>
+    <article class="metric"><span>Average order value</span><strong id="averageKpi">—</strong><small>Revenue per order</small></article>
+    <article class="metric"><span>Top category</span><strong id="topKpi">—</strong><small>By revenue</small></article>
+  </div>
+</section>
+<div class="grid-2">
+  <section class="panel"><div class="section-head"><h2>Revenue by category</h2><span class="tag">TND</span></div><div id="categoryBars" class="list-bars"></div></section>
+  <section class="panel"><div class="section-head"><h2>Revenue by month</h2><span class="tag">TND</span></div><div id="monthBars" class="list-bars"></div></section>
+</div>
+<section class="panel" class="panel top-gap">
+  <div class="section-head"><h2>Recent transactions</h2><p id="orderCountLabel"></p></div>
+  <div class="table-wrap"><table><thead><tr><th>Order</th><th>Date</th><th>Product</th><th>Category</th><th>Region</th><th>Revenue</th></tr></thead><tbody id="ordersTable"></tbody></table></div>
+</section>
+
+  </main>
+  <footer class="site-footer">Built with HTML, CSS and vanilla JavaScript · Sample data is illustrative.</footer>
+</body>
+</html>

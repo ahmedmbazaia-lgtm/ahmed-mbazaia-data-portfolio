@@ -1,0 +1,21 @@
+const raw=[
+{event_id:'EV-001',date:'2026-12-01',customer:' Lina Ben Salem ',region:' tunis ',amount:'240.00'},
+{event_id:'EV-002',date:'2026-12-02',customer:'Omar Trabelsi',region:'SOUSSE',amount:'85'},
+{event_id:'EV-003',date:'2026-12-03',customer:'Sarah Mansour',region:'Sfax',amount:'410'},
+{event_id:'EV-004',date:'2026-12-03',customer:'Amine Gharbi',region:'Tunis',amount:'not available'},
+{event_id:'EV-002',date:'2026-12-02',customer:'Omar Trabelsi',region:'SOUSSE',amount:'85'},
+{event_id:'EV-005',date:'2026-12-05',customer:'Yasmine Kallel',region:' nabeul',amount:'560.50'},
+{event_id:'EV-006',date:'2026-12-06',customer:'Mehdi Jaziri',region:'Bizerte ',amount:''},
+{event_id:'EV-007',date:'2026-12-08',customer:'Ines Hmida',region:'MONASTIR',amount:'95'},
+{event_id:'EV-008',date:'2026-12-09',customer:'Karim Ayari',region:'TUNIS',amount:'210'}
+];
+const $=id=>document.getElementById(id);let output=[];const money=n=>new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+function log(message){const li=document.createElement('li');li.textContent=message;$('pipelineLog').append(li);}
+function state(id,text){$(id).textContent=text;}
+function reset(){output=[];['extractMetric','transformMetric','loadMetric','rejectMetric'].forEach(id=>$(id).textContent='0');['extractState','transformState','loadState'].forEach(id=>state(id,'Waiting'));state('extractDetail','Source: synthetic transaction events');state('transformDetail','No transformations executed.');state('loadDetail','No records loaded.');$('pipelineLog').innerHTML='<li>Waiting for a run.</li>';$('outputRows').innerHTML='<tr><td colspan="5" class="empty">Run the pipeline to populate the output.</td></tr>';$('outputCount').textContent='No output created';$('pipelineStatus').textContent='Pipeline is ready. No records have been processed.';$('pipelineStatus').className='status';$('downloadOutput').disabled=true;}
+function run(){reset();state('extractState','Complete');$('extractMetric').textContent=raw.length;state('extractDetail',`${raw.length} raw event records read.`);log(`Extracted ${raw.length} records from the sample source.`);
+ const seen=new Set(),clean=[];let rejected=0;raw.forEach(row=>{const id=row.event_id.trim();const amount=Number(row.amount);if(seen.has(id)){rejected++;return;}seen.add(id);if(!id||!row.date||!row.customer.trim()||!Number.isFinite(amount)||amount<0){rejected++;return;}clean.push({event_id:id,date:row.date.trim(),customer:row.customer.trim().replace(/\s+/g,' '),region:row.region.trim().toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()),amount});});output=clean;state('transformState','Complete');$('transformMetric').textContent=clean.length;state('transformDetail',`${raw.length-clean.length} records rejected; text normalized and amounts validated.`);$('rejectMetric').textContent=rejected;log(`Transformed ${clean.length} unique valid rows; rejected ${rejected}.`);
+ state('loadState','Complete');$('loadMetric').textContent=output.length;state('loadDetail',`${output.length} cleaned records are ready for analysis.`);log(`Loaded ${output.length} records into the output table.`);render();$('pipelineStatus').textContent='Pipeline completed successfully. Download the cleaned output as CSV.';$('pipelineStatus').className='status success';$('downloadOutput').disabled=false;}
+function render(){const body=$('outputRows');body.innerHTML='';output.forEach(r=>{const tr=document.createElement('tr');[r.event_id,r.date,r.customer,r.region,money(r.amount)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});body.append(tr);});if(!output.length)body.innerHTML='<tr><td colspan="5" class="empty">No valid records to display.</td></tr>';$('outputCount').textContent=`${output.length} loaded records`;}
+function download(){const headers=['event_id','date','customer','region','amount'];const csv=[headers,...output.map(r=>headers.map(h=>r[h]))].map(row=>row.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='etl-output.csv';a.click();URL.revokeObjectURL(url);}
+$('runPipeline').addEventListener('click',run);$('resetPipeline').addEventListener('click',reset);$('downloadOutput').addEventListener('click',download);reset();
