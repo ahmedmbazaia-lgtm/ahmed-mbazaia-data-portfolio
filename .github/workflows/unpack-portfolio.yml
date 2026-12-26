@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - portfolio-archive.b64
+      - portfolio-upload.ready
 
 permissions:
   contents: write
@@ -20,9 +20,9 @@ jobs:
 
       - name: Extract portfolio files
         run: |
-          base64 --decode portfolio-archive.b64 > /tmp/portfolio.tar.gz
+          cat portfolio-upload.part* | base64 --decode > /tmp/portfolio.tar.gz
           tar -xzf /tmp/portfolio.tar.gz -C .
-          rm portfolio-archive.b64
+          rm portfolio-upload.part* portfolio-upload.ready
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
