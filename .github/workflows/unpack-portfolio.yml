@@ -20,10 +20,8 @@ jobs:
 
       - name: Extract portfolio files
         run: |
-          base64 --decode portfolio-archive.b64 > /tmp/portfolio.zip
-          mkdir -p /tmp/portfolio
-          unzip -q /tmp/portfolio.zip -d /tmp/portfolio
-          cp -a /tmp/portfolio/ahmed-mbazaia-data-portfolio/. .
+          base64 --decode portfolio-archive.b64 > /tmp/portfolio.tar.gz
+          tar -xzf /tmp/portfolio.tar.gz -C .
           rm portfolio-archive.b64
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
