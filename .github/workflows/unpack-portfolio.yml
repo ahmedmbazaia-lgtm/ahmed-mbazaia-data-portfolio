@@ -20,7 +20,9 @@ jobs:
 
       - name: Validate and extract portfolio
         run: |
+          set -euo pipefail
           cat portfolio-upload-v2.part* | base64 --decode > /tmp/portfolio.tar.gz
+          echo "5b0b462322262e5541d9f33a90941e90a89b0f741285cba3cb40c12cdc95db36  /tmp/portfolio.tar.gz" | sha256sum -c -
           gzip -t /tmp/portfolio.tar.gz
           tar -tzf /tmp/portfolio.tar.gz
           tar -xzf /tmp/portfolio.tar.gz -C .
