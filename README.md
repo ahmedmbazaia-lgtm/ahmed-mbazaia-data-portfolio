@@ -1,33 +1,40 @@
-# Ahmed Mbazaia - Data Portfolio
+# Ahmed Mbazaia — Data Portfolio
 
-A collection of five small, interactive data-themed web projects built for practice and portfolio demonstration.
+A collection of five interactive, data-themed web projects built with HTML5, CSS3 and vanilla JavaScript.
 
 ## Projects
 
-1. **CSV Cleaning Studio** (`csv-cleaning-studio/`) - import CSV data, inspect missing values and duplicates, apply cleaning steps, and export a cleaned CSV.
-2. **Sales Insights Dashboard** (`sales-insights-dashboard/`) - explore illustrative sales records with category, region and month filters, KPI cards, and revenue comparisons.
-3. **SQL Query Lab** (`sql-query-lab/`) - practice a documented subset of SQL against sample `customers`, `orders` and `products` tables.
-4. **Customer Segmentation Workbench** (`customer-segmentation-workbench/`) - summarize customer recency, frequency and monetary value, inspect segments, and export the summary.
-5. **ETL Pipeline Simulator** (`etl-pipeline-simulator/`) - simulate extract, transform and load steps on intentionally messy sample transaction data.
+1. **CSV Cleaning Studio** (`csv-cleaning-studio/`) — import CSV data, inspect missing values and duplicates, apply cleaning steps, and export a cleaned CSV.
+2. **Sales Insights Dashboard** (`sales-insights-dashboard/`) — explore illustrative sales records with category, region and month filters, KPI cards, and revenue comparisons.
+3. **SQL Query Lab** (`sql-query-lab/`) — practice a documented subset of SQL against sample `customers`, `orders` and `products` tables.
+4. **Customer Segmentation Workbench** (`customer-segmentation-workbench/`) — summarize customer recency, frequency and monetary value, inspect segments, and export the summary.
+5. **ETL Pipeline Simulator** (`etl-pipeline-simulator/`) — simulate extract, transform and load steps on intentionally messy sample transaction data.
 
 ## Technologies and structure
 
-- HTML5 semantic elements
+- Semantic HTML5
 - CSS3 with Flexbox, Grid and responsive media queries
-- Vanilla JavaScript (no frameworks or JS libraries)
-- Each project has its own `index.html`, `css/style.css` and `js/script.js`.
-- The root `index.html` is the portfolio landing page.
+- Vanilla JavaScript (no frameworks or JavaScript libraries)
+- Each project has its own `index.html`, `css/style.css` and `js/script.js`
+- The root `index.html` is the portfolio landing page
 
 ## Run locally
 
-Open the root `index.html` in a modern browser. No build step or package installation is required. For best results, serve this folder with a local static server or publish it with GitHub Pages.
+Open the root `index.html` in a modern browser. No build step or package installation is required. For best results, serve the folder with a local static server.
 
 ## GitHub Pages
 
-1. Create a **public** repository named `ahmed-mbazaia-data-portfolio`.
-2. Upload the contents of this folder to the repository root (do not upload the parent folder as an extra nested directory).
-3. In **Settings -> Pages**, select **Deploy from a branch**, branch `main`, folder `/ (root)`, then save.
-4. After deployment, open `https://YOUR-GITHUB-USERNAME.github.io/ahmed-mbazaia-data-portfolio/` and check every project link.
+This public repository is ready for GitHub Pages. In the repository, open **Settings → Pages** and choose:
+
+- **Source:** Deploy from a branch
+- **Branch:** `main`
+- **Folder:** `/ (root)`
+
+Save the settings. After GitHub finishes publishing, the site will be available at:
+
+https://ahmedmbazaia-lgtm.github.io/ahmed-mbazaia-data-portfolio/
+
+Check the home page and each project link after deployment.
 
 ## Notes
 
